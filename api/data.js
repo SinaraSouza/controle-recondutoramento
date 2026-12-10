@@ -1,4 +1,5 @@
 import { neon } from "@neondatabase/serverless";
+import { randomUUID } from "node:crypto";
 import { getSession, sameOrigin } from "../lib/session.js";
 
 const fields = ["id","origin","projectNo","status","completionDate","pi","km","se","set","circuit","material","service","ucTotal","generator","genUC","genHours","bigjumper","bigUC","bigHours","gains"];
@@ -7,7 +8,7 @@ const numeric = new Set(["km","material","service","ucTotal","genUC","genHours",
 function normalizeProject(input) {
   const p = {};
   for (const key of fields) p[key] = input?.[key] ?? (numeric.has(key) ? 0 : "");
-  p.id = String(p.id || crypto.randomUUID());
+  p.id = String(p.id || randomUUID());
   p.projectNo = String(p.projectNo || "").trim();
   p.origin = String(p.origin || "Não informado");
   p.status = ["Planejado","Em andamento","Concluído"].includes(p.status) ? p.status : "Planejado";
